@@ -160,8 +160,8 @@
       color: #111827;
     }
     #watchlist-drawer {
-      width: 295px;
-      max-width: 86vw;
+      width: 305px;
+      max-width: 88vw;
       height: 100%;
       background: #F8F6F1;
       border-left: 1px solid #C7C0B2;
@@ -178,11 +178,21 @@
         box-shadow: -8px 0 24px rgba(0,0,0,0.18);
       }
     }
+    .wl-cat-hdr {
+      padding: 4px 8px;
+      background: #E7E2D7;
+      border-bottom: 1px solid #D5CFC3;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #4B5563;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
     .wl-row {
       display: grid;
-      grid-template-columns: 1.15fr 0.9fr 0.75fr 0.8fr 24px;
+      grid-template-columns: 1.25fr 0.9fr 0.72fr 0.78fr 22px;
       align-items: center;
-      padding: 8px 8px;
+      padding: 7px 8px;
       border-bottom: 1px solid #E8E3D9;
       cursor: pointer;
       font-size: 11.5px;
@@ -234,13 +244,33 @@
   <header id="topbar">
     <button id="btn-ticker-badge" title="İzleme Listesini Aç / Kapat"
       class="flex items-center gap-1.5 bg-[#1E222D] hover:bg-[#2F3545] text-white rounded-md h-[29px] px-2.5 shrink-0 transition">
-      <span id="top-sym-label" class="mono text-[12px] font-extrabold tracking-wide">MU</span>
+      <span id="top-sym-label" class="mono text-[12px] font-extrabold tracking-wide">US100</span>
       <span class="text-[10px] text-gray-300">▾</span>
     </button>
 
     <div class="flex items-center bg-[#EBE7DF] border border-[#C7C0B2] rounded-md h-[29px] px-1.5 shrink-0">
-      <input id="sym-input" type="text" value="MU" placeholder="Sembol..." spellcheck="false"
-        class="w-[58px] bg-transparent text-[11.5px] font-bold uppercase text-[#1E222D] outline-none mono" />
+      <input id="sym-input" type="text" list="sym-datalist" value="US100" placeholder="Sembol..." spellcheck="false"
+        class="w-[74px] bg-transparent text-[11.5px] font-bold uppercase text-[#1E222D] outline-none mono" />
+      <datalist id="sym-datalist">
+        <option value="US100">Nasdaq 100 Vadeli / CFD</option>
+        <option value="SPX500">S&amp;P 500 Vadeli / CFD</option>
+        <option value="US30">Dow Jones 30 Vadeli</option>
+        <option value="XU100">BIST 100 Türk Borsası Endeksi</option>
+        <option value="USDTRY">Dolar / TL</option>
+        <option value="EURTRY">Euro / TL</option>
+        <option value="GRAMALTIN">Gram Altın (TL)</option>
+        <option value="XAUUSD">Ons Altın ($)</option>
+        <option value="UKOIL">Brent Petrol ($)</option>
+        <option value="USOIL">WTI Ham Petrol ($)</option>
+        <option value="BTCUSDT">Bitcoin / USDT (7/24 Canlı)</option>
+        <option value="ETHUSDT">Ethereum / USDT</option>
+        <option value="THYAO">Türk Hava Yolları (BIST)</option>
+        <option value="ASELS">Aselsan (BIST)</option>
+        <option value="TUPRS">Tüpraş (BIST)</option>
+        <option value="NVDA">NVIDIA Corp.</option>
+        <option value="AAPL">Apple Inc.</option>
+        <option value="MU">Micron Technology</option>
+      </datalist>
       <button id="sym-go" class="bg-[#2962FF] hover:bg-[#1E4ED8] text-white text-[10.5px] font-bold px-2 py-0.5 rounded transition">
         Git
       </button>
@@ -249,13 +279,14 @@
     <div class="h-4 w-[1px] bg-[#D1CBC0] shrink-0"></div>
 
     <div id="quick-syms" class="flex items-center gap-0.5 shrink-0">
-      <button class="chip" data-sym="NDX">NDX</button>
-      <button class="chip" data-sym="US100">US100</button>
-      <button class="chip active" data-sym="MU">MU</button>
-      <button class="chip" data-sym="SPCX">SPCX</button>
-      <button class="chip" data-sym="XAUUSD">XAUUSD</button>
+      <button class="chip active" data-sym="US100">US100</button>
+      <button class="chip" data-sym="SPX500">SPX500</button>
+      <button class="chip" data-sym="XU100">XU100</button>
+      <button class="chip" data-sym="USDTRY">USD/TL</button>
+      <button class="chip" data-sym="GRAMALTIN">GR ALTIN</button>
+      <button class="chip" data-sym="XAUUSD">ONS</button>
+      <button class="chip" data-sym="UKOIL">PETROL</button>
       <button class="chip" data-sym="BTCUSDT">BTC</button>
-      <button class="chip" data-sym="VIX">VIX</button>
     </div>
 
     <div class="h-4 w-[1px] bg-[#D1CBC0] shrink-0"></div>
@@ -282,7 +313,7 @@
       📊 Veriler
     </button>
 
-    <!-- Alert System Button with Active Count Badge -->
+    <!-- Alert System Button -->
     <button id="btn-alerts-modal" class="chip bg-[#FEE2E2]/80 text-[#991B1B] border border-[#F23645]/40 hover:bg-[#FECACA] shrink-0" title="Fiyat ve İndikatör Alarmları">
       🔔 Alarm <span id="alert-badge-cnt" class="px-1.5 py-0.2 rounded-full bg-[#F23645] text-white text-[9.5px] font-extrabold">0</span>
     </button>
@@ -303,7 +334,7 @@
     </button>
   </header>
 
-  <!-- LIVE TOAST ALERT BANNER (POPUP WHEN ALERT TRIGGERS) -->
+  <!-- LIVE TOAST ALERT BANNER -->
   <div id="alert-toast-container" class="fixed top-12 right-3 z-50 flex flex-col gap-2 max-w-[92vw] w-[320px] pointer-events-none"></div>
 
   <!-- MAIN SHELL -->
@@ -316,7 +347,7 @@
         <!-- TOP-LEFT LEGEND & OHLC -->
         <div class="absolute top-2 left-2 z-10 flex flex-col gap-1 max-w-[calc(100%-76px)]">
           <div class="hud-glass rounded-md px-2 py-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] pointer-events-none">
-            <span id="hud-title" class="font-extrabold text-[#1E222D] text-[11.5px]">MU · 1D · NASDAQ</span>
+            <span id="hud-title" class="font-extrabold text-[#1E222D] text-[11.5px]">US100 · 1D · NASDAQ FUT</span>
             <div id="hud-ohlc" class="mono text-[10px] font-semibold text-[#2B303E] flex flex-wrap gap-1.5">
               <span>A: —</span><span>Y: —</span><span>D: —</span><span>K: —</span><span>Hac: —</span>
             </div>
@@ -333,7 +364,7 @@
           </div>
         </div>
 
-        <!-- MOBILE COMPACT HUD DRAWER (AUTO-ACTIVE ON <= 768px WHEN TOGGLED) -->
+        <!-- MOBILE COMPACT HUD DRAWER -->
         <div id="mobile-hud-sheet" class="hidden md:hidden absolute top-[62px] left-2 right-[72px] z-20 hud-glass rounded-xl p-2.5 text-[10.5px] max-h-[68%] overflow-y-auto thin-scroll space-y-2 shadow-xl">
           <div class="flex items-center justify-between border-b border-[#D1CBC0] pb-1">
             <span class="font-extrabold text-[#1E222D]">📊 Mobil Canlı Özet Paneli</span>
@@ -361,7 +392,7 @@
           </div>
         </div>
 
-        <!-- DESKTOP HUD TABLE 1: SWING DATA (Top Right, hidden on mobile by default) -->
+        <!-- DESKTOP HUD TABLE 1: SWING DATA -->
         <div id="hud-swing-data" class="hidden md:block hud-glass rounded-lg p-2 absolute top-2 right-[74px] z-10 pointer-events-none w-[198px] text-[10px]">
           <div class="flex items-center justify-between border-b border-[#D1CBC0] pb-0.5 mb-1">
             <span class="font-extrabold text-[#1E222D]">SWING DATA</span>
@@ -381,7 +412,7 @@
           </div>
         </div>
 
-        <!-- DESKTOP HUD TABLE 2: SWING HACIM (Bottom Left, hidden on mobile by default) -->
+        <!-- DESKTOP HUD TABLE 2: SWING HACIM -->
         <div id="hud-swing-hacim" class="hidden md:block hud-glass rounded-lg p-2 absolute bottom-2 left-2.5 z-10 pointer-events-none w-[238px] text-[9.5px]">
           <div class="flex items-center justify-between border-b border-[#D1CBC0] pb-0.5 mb-1">
             <span id="sh-verdict-lbl" class="font-extrabold text-[#089981]">HAZIR (kirilimi SEN ara)</span>
@@ -401,11 +432,11 @@
           <div id="sh-yorum-txt" class="text-[9px] font-semibold text-[#1E222D] mt-0.5 leading-tight">—</div>
         </div>
 
-        <!-- DESKTOP HUD TABLE 3: GMIE-OPS v3 (Bottom Right, hidden on mobile by default) -->
+        <!-- DESKTOP HUD TABLE 3: GMIE-OPS v3 -->
         <div id="hud-gmie-ops" class="hidden md:block hud-glass rounded-lg p-2 absolute bottom-2 right-[74px] z-10 pointer-events-none w-[242px] text-[9.5px]">
           <div class="flex items-center justify-between bg-[#7C3AED] text-white px-1.5 py-0.5 rounded mb-1 font-extrabold">
             <span>GMIE-OPS v3</span>
-            <span id="ops-hdr-info">MU · Trend: —/5</span>
+            <span id="ops-hdr-info">US100 · Trend: —/5</span>
           </div>
           <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 mono text-[9.5px]">
             <span class="text-[#5D606B]">IV Rank</span><span id="ops-iv" class="text-right font-bold">—</span>
@@ -422,7 +453,7 @@
         <div id="error-banner" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-[#EBE7DF]/90 backdrop-blur-sm p-4">
           <div class="bg-white border border-[#F23645]/40 rounded-xl shadow-xl p-5 max-w-md w-full text-center">
             <div class="w-10 h-10 rounded-full bg-[#F23645]/10 text-[#F23645] flex items-center justify-center mx-auto mb-2.5 text-lg font-extrabold">!</div>
-            <h3 class="font-extrabold text-[14px] text-[#1E222D] mb-1">Gerçek Piyasa Verisi Alınamadı</h3>
+            <h3 class="font-extrabold text-[14px] text-[#1E222D] mb-1">Piyasa Verisi Alınamadı</h3>
             <p id="error-msg" class="text-[12px] text-[#5D606B] mb-3 leading-relaxed">
               Veri sağlayıcı yanıt vermedi veya ücretsiz sorgu limiti doldu.
             </p>
@@ -459,7 +490,7 @@
       <div class="px-3 py-2 bg-[#EFECE4] border-b border-[#D1CBC0] flex items-center justify-between">
         <div class="flex items-center gap-1.5">
           <span class="font-extrabold text-[12.5px] text-[#1E222D]">📋 İzleme Listesi</span>
-          <span id="wl-count" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#DCE7FF] text-[#1D4ED8]">12</span>
+          <span id="wl-count" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#DCE7FF] text-[#1D4ED8]">0</span>
         </div>
         <div class="flex items-center gap-1">
           <button id="wl-refresh-btn" class="legend-btn text-[12px]" title="Tüm Fiyatları Güncelle">↻</button>
@@ -468,14 +499,14 @@
       </div>
 
       <div class="p-2 bg-[#F5F2EB] border-b border-[#D1CBC0] flex items-center gap-1.5">
-        <input id="wl-add-input" type="text" placeholder="Sembol ekle (NVDA, AAPL, ETHUSDT)..." spellcheck="false"
+        <input id="wl-add-input" type="text" list="sym-datalist" placeholder="Sembol ekle (XU100, THYAO, NVDA)..." spellcheck="false"
           class="flex-1 bg-white border border-[#C7C0B2] rounded px-2 py-1 text-[11px] font-bold uppercase mono outline-none focus:border-[#2962FF]" />
         <button id="wl-add-btn" class="bg-[#2962FF] hover:bg-[#1E4ED8] text-white font-extrabold text-[13px] w-7 h-7 rounded flex items-center justify-center transition" title="Listeye Ekle">
           +
         </button>
       </div>
 
-      <div class="grid grid-cols-[1.15fr_0.9fr_0.75fr_0.8fr_24px] px-2 py-1.5 bg-[#EAE5DA] border-b border-[#D1CBC0] text-[10px] font-extrabold text-[#5D606B] uppercase">
+      <div class="grid grid-cols-[1.25fr_0.9fr_0.72fr_0.78fr_22px] px-2 py-1.5 bg-[#EAE5DA] border-b border-[#D1CBC0] text-[10px] font-extrabold text-[#5D606B] uppercase">
         <span>Sembol</span>
         <span class="text-right">Son</span>
         <span class="text-right">Değ</span>
@@ -483,16 +514,16 @@
         <span></span>
       </div>
 
-      <div id="wl-list" class="flex-1 overflow-y-auto thin-scroll divide-y divide-[#EAE5DA]"></div>
+      <div id="wl-list" class="flex-1 overflow-y-auto thin-scroll"></div>
 
       <div class="px-3 py-1.5 bg-[#EFECE4] border-t border-[#D1CBC0] text-[10px] text-[#5D606B] flex items-center justify-between">
-        <span>Otomatik Kayıt: Açık</span>
+        <span class="text-[#066E5C] font-bold">● Kalıcı Kayıt Aktif</span>
         <button id="wl-reset-default" class="underline hover:text-[#1E222D]">Varsayılan Liste</button>
       </div>
     </aside>
   </div>
 
-  <!-- COMPREHENSIVE ALERT SYSTEM MODAL (PRICE + PINE SCRIPT INDICATOR ALERTS) -->
+  <!-- COMPREHENSIVE ALERT SYSTEM MODAL -->
   <div id="alert-modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-2.5">
     <div class="bg-white border border-[#C7C0B2] rounded-xl shadow-2xl w-full max-w-[540px] max-h-[88vh] flex flex-col overflow-hidden text-[12px]">
       <div class="px-4 py-2.5 bg-[#F5F2EB] border-b border-[#D1CBC0] flex items-center justify-between">
@@ -504,7 +535,6 @@
       </div>
 
       <div class="p-3.5 overflow-y-auto thin-scroll space-y-3.5 flex-1">
-        <!-- 1. Create New Price Alert -->
         <div class="p-3 rounded-lg bg-[#FAF8F5] border border-[#D1CBC0] space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-[#1E222D]">1. Yeni Fiyat Alarmı Kur</span>
@@ -532,7 +562,6 @@
           </div>
         </div>
 
-        <!-- 2. Automatic Pine Script Indicator Alerts -->
         <div class="p-3 rounded-lg border border-[#E5E7EB] space-y-2">
           <div class="font-extrabold text-[#1E222D]">2. Otomatik Pine Script İndikatör Alarmları (Aktif Grafik)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
@@ -555,13 +584,11 @@
           </div>
         </div>
 
-        <!-- 3. Active Price Alerts List -->
         <div class="space-y-1.5">
           <div class="font-extrabold text-[#1E222D]">3. Kurulmuş Fiyat Alarmları</div>
           <div id="active-alerts-list" class="space-y-1 max-h-[130px] overflow-y-auto thin-scroll"></div>
         </div>
 
-        <!-- 4. Triggered Alert History Log -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-[#1E222D]">4. Tetiklenen Alarm Geçmişi</span>
@@ -579,7 +606,7 @@
       <div class="px-4 py-2.5 bg-[#F5F2EB] border-b border-[#D1CBC0] flex items-center justify-between">
         <div>
           <h2 class="font-extrabold text-[13.5px] text-[#1E222D]">GMIE-ALLINONE + MA CLOUD + SWING DATA &amp; KNKA 4in1 Ayarları</h2>
-          <p class="text-[10.5px] text-[#5D606B]">Pine Script v6 tüm modüller ve parametreler — değişiklikler kalıcı kaydedilir.</p>
+          <p class="text-[10.5px] text-[#5D606B]">Bilgisayar kapansa bile tüm ayarlarınız otomatik olarak kalıcı kaydedilir.</p>
         </div>
         <button id="ind-modal-close" class="w-7 h-7 rounded-md hover:bg-[#E2DDD2] font-bold text-[#374151]">✕</button>
       </div>
@@ -595,7 +622,7 @@
       </div>
 
       <div class="p-3.5 overflow-y-auto thin-scroll space-y-3 text-[11.5px] flex-1">
-        <!-- TAB 1: MA SYSTEM (8 SLOTS + KAMA) -->
+        <!-- TAB 1: MA SYSTEM -->
         <div id="t-ma" class="tab-panel space-y-2.5">
           <div class="flex items-center justify-between p-2 rounded bg-[#F5F2EB] border border-[#D1CBC0]">
             <label class="flex items-center gap-2 font-extrabold cursor-pointer">
@@ -795,10 +822,19 @@
         </div>
       </div>
 
-      <div class="px-4 py-2.5 bg-[#F5F2EB] border-t border-[#D1CBC0] flex items-center justify-between">
-        <button id="ind-reset-defaults" class="text-[11.5px] font-semibold text-[#5D606B] hover:text-[#1E222D] underline">
-          Varsayılan Pine Ayarlarına Dön
-        </button>
+      <div class="px-4 py-2.5 bg-[#F5F2EB] border-t border-[#D1CBC0] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="ind-reset-defaults" class="text-[11px] font-semibold text-[#5D606B] hover:text-[#1E222D] underline">
+            Varsayılana Dön
+          </button>
+          <button id="btn-export-cfg" class="text-[11px] font-bold text-[#1D4ED8] hover:underline">
+            ⬇ Yedek İndir
+          </button>
+          <label class="text-[11px] font-bold text-[#066E5C] hover:underline cursor-pointer">
+            ⬆ Yedek Yükle
+            <input type="file" id="inp-import-cfg" accept=".json" class="hidden" />
+          </label>
+        </div>
         <button id="ind-modal-apply" class="bg-[#2962FF] hover:bg-[#1E4ED8] text-white font-bold text-[12px] px-4 py-1.5 rounded-md transition">
           Kaydet ve Uygula
         </button>
@@ -815,7 +851,7 @@
       </div>
       <div class="space-y-3">
         <div>
-          <label class="block text-[11px] font-bold text-[#374151] mb-1">1. Twelve Data API Key (Geçmiş Mum &amp; Anlık Fiyat)</label>
+          <label class="block text-[11px] font-bold text-[#374151] mb-1">1. Twelve Data API Key (Geçmiş Mum &amp; BIST/FX/Endeks)</label>
           <input id="inp-td-key" type="text" spellcheck="false"
             class="w-full mono text-[11px] px-2.5 py-1.5 border border-[#D1D5DB] rounded-md bg-[#F9FAFB] focus:border-[#2962FF] outline-none" />
         </div>
@@ -839,34 +875,71 @@
       "use strict";
 
       // =====================================================================
-      // 1. DEFAULT KEYS, SYMBOL ROUTING & WATCHLIST
+      // 1. DEFAULT KEYS, REAL INDEX SCALING, BIST, FX, GOLD, OIL & WATCHLIST
       // =====================================================================
       const DEFAULT_TD_KEY = "2e84a2173fdf4d0cb7b6ba35167726c8";
       const DEFAULT_FH_KEY = "d7d9ot9r01qggoenhfj0d7d9ot9r01qggoenhfjg";
 
       const DEFAULT_WATCHLIST = [
-        "NDX", "US100", "SPCX", "MU", "BE", "INTC",
-        "APP", "XAUUSD", "UKOIL", "DXY", "BTCUSDT", "VIX"
+        // ABD Endeksleri & Vadelileri
+        "US100", "SPX500", "US30", "VIX", "DXY",
+        // Türk Borsası (BIST)
+        "XU100", "THYAO", "ASELS", "TUPRS", "GARAN",
+        // Döviz, Gram Altın, Ons Altın & Petrol
+        "USDTRY", "EURTRY", "GRAMALTIN", "XAUUSD", "UKOIL", "USOIL",
+        // Kripto (7/24 Canlı)
+        "BTCUSDT", "ETHUSDT", "SOLUSDT",
+        // ABD Hisseleri
+        "NVDA", "AAPL", "MU", "INTC"
       ];
 
+      // mult: scales ETF feed to exact real index points (e.g. US100 ~25,000, SPX500 ~6,000+)
       const SYMBOL_CATALOG = {
-        NDX:     { source: "td", td: "NDX",     tdAlt: "QQQ",     fh: "QQQ",           exch: "NASDAQ", name: "NASDAQ 100 Index" },
-        US100:   { source: "td", td: "QQQ",     tdAlt: "NDX",     fh: "QQQ",           exch: "NASDAQ", name: "US100 / QQQ Tech" },
-        IXIC:    { source: "td", td: "IXIC",    tdAlt: "QQQ",     fh: "QQQ",           exch: "NASDAQ", name: "NASDAQ Composite" },
-        SPX:     { source: "td", td: "SPX",     tdAlt: "SPY",     fh: "SPY",           exch: "NYSE",   name: "S&P 500 Index" },
-        SPCX:    { source: "td", td: "SPCX",    tdAlt: "SPY",     fh: "SPCX",          exch: "NYSE",   name: "Crossover Active ETF" },
-        MU:      { source: "td", td: "MU",      tdAlt: "MU",      fh: "MU",            exch: "NASDAQ", name: "Micron Technology" },
-        BE:      { source: "td", td: "BE",      tdAlt: "BE",      fh: "BE",            exch: "NYSE",   name: "Bloom Energy Corp." },
-        INTC:    { source: "td", td: "INTC",    tdAlt: "INTC",    fh: "INTC",          exch: "NASDAQ", name: "Intel Corporation" },
-        APP:     { source: "td", td: "APP",     tdAlt: "APP",     fh: "APP",           exch: "NASDAQ", name: "AppLovin Corp." },
-        XAUUSD:  { source: "td", td: "XAU/USD", tdAlt: "GLD",     fh: "OANDA:XAU_USD", exch: "SPOT",   name: "Altın / USD Spot" },
-        UKOIL:   { source: "td", td: "BRENT",   tdAlt: "USO",     fh: "USO",           exch: "ICE/NY", name: "Brent Petrol (UKOIL)" },
-        USOIL:   { source: "td", td: "USO",     tdAlt: "CL",      fh: "USO",           exch: "NYMEX",  name: "WTI Ham Petrol" },
-        DXY:     { source: "td", td: "DXY",     tdAlt: "UUP",     fh: "UUP",           exch: "ICE",    name: "ABD Dolar Endeksi" },
-        VIX:     { source: "td", td: "VIX",     tdAlt: "VIXY",    fh: "VIXY",          exch: "CBOE",   name: "VIX Volatilite" },
-        BTCUSDT: { source: "binance", binance: "BTCUSDT", td: "BTC/USD", fh: "BINANCE:BTCUSDT", exch: "BINANCE", name: "Bitcoin / Tether" },
-        ETHUSDT: { source: "binance", binance: "ETHUSDT", td: "ETH/USD", fh: "BINANCE:ETHUSDT", exch: "BINANCE", name: "Ethereum / Tether" },
-        SOLUSDT: { source: "binance", binance: "SOLUSDT", td: "SOL/USD", fh: "BINANCE:SOLUSDT", exch: "BINANCE", name: "Solana / Tether" }
+        // US Indices & Futures
+        US100:     { cat: "ABD Endeks & Vadeli", source: "td", td: "QQQ",     tdAlt: "NDX",       fh: "QQQ",           mult: 41.55, exch: "NASDAQ FUT", name: "US100 Nasdaq 100 Vadeli" },
+        NDX:       { cat: "ABD Endeks & Vadeli", source: "td", td: "QQQ",     tdAlt: "NDX",       fh: "QQQ",           mult: 41.55, exch: "NASDAQ",     name: "NASDAQ 100 Index" },
+        NQ1:       { cat: "ABD Endeks & Vadeli", source: "td", td: "QQQ",     tdAlt: "NDX",       fh: "QQQ",           mult: 41.55, exch: "CME",        name: "E-mini Nasdaq 100 Vadeli" },
+        SPX500:    { cat: "ABD Endeks & Vadeli", source: "td", td: "SPY",     tdAlt: "SPX",       fh: "SPY",           mult: 10.02, exch: "S&P FUT",    name: "SPX500 S&P 500 Vadeli" },
+        SPY500:    { cat: "ABD Endeks & Vadeli", source: "td", td: "SPY",     tdAlt: "SPX",       fh: "SPY",           mult: 10.02, exch: "S&P FUT",    name: "SPX500 S&P 500 Vadeli" },
+        SPX:       { cat: "ABD Endeks & Vadeli", source: "td", td: "SPY",     tdAlt: "SPX",       fh: "SPY",           mult: 10.02, exch: "INDEX",      name: "S&P 500 Index" },
+        US30:      { cat: "ABD Endeks & Vadeli", source: "td", td: "DIA",     tdAlt: "DJI",       fh: "DIA",           mult: 100.0, exch: "DOW FUT",    name: "US30 Dow Jones Vadeli" },
+        VIX:       { cat: "ABD Endeks & Vadeli", source: "td", td: "VIX",     tdAlt: "VIXY",      fh: "VIXY",          mult: 1.0,   exch: "CBOE",       name: "VIX Korku Endeksi" },
+        DXY:       { cat: "ABD Endeks & Vadeli", source: "td", td: "DXY",     tdAlt: "UUP",       fh: "UUP",           mult: 3.72,  exch: "ICE",        name: "ABD Dolar Endeksi" },
+
+        // Borsa İstanbul (BIST)
+        XU100:     { cat: "Türk Borsası (BIST)", source: "td", td: "XU100:BIST", tdAlt: "TUR",    fh: "TUR",           mult: 1.0,   exch: "BIST",       name: "BIST 100 Endeksi" },
+        BIST100:   { cat: "Türk Borsası (BIST)", source: "td", td: "XU100:BIST", tdAlt: "TUR",    fh: "TUR",           mult: 1.0,   exch: "BIST",       name: "BIST 100 Endeksi" },
+        THYAO:     { cat: "Türk Borsası (BIST)", source: "td", td: "THYAO:BIST", tdAlt: "THYAO",  fh: "THYAO.IS",      mult: 1.0,   exch: "BIST",       name: "Türk Hava Yolları" },
+        ASELS:     { cat: "Türk Borsası (BIST)", source: "td", td: "ASELS:BIST", tdAlt: "ASELS",  fh: "ASELS.IS",      mult: 1.0,   exch: "BIST",       name: "Aselsan Elektronik" },
+        TUPRS:     { cat: "Türk Borsası (BIST)", source: "td", td: "TUPRS:BIST", tdAlt: "TUPRS",  fh: "TUPRS.IS",      mult: 1.0,   exch: "BIST",       name: "Tüpraş Petrol Rafinerileri" },
+        GARAN:     { cat: "Türk Borsası (BIST)", source: "td", td: "GARAN:BIST", tdAlt: "GARAN",  fh: "GARAN.IS",      mult: 1.0,   exch: "BIST",       name: "Garanti BBVA" },
+        AKBNK:     { cat: "Türk Borsası (BIST)", source: "td", td: "AKBNK:BIST", tdAlt: "AKBNK",  fh: "AKBNK.IS",      mult: 1.0,   exch: "BIST",       name: "Akbank T.A.Ş." },
+        EREGL:     { cat: "Türk Borsası (BIST)", source: "td", td: "EREGL:BIST", tdAlt: "EREGL",  fh: "EREGL.IS",      mult: 1.0,   exch: "BIST",       name: "Ereğli Demir Çelik" },
+        BIMAS:     { cat: "Türk Borsası (BIST)", source: "td", td: "BIMAS:BIST", tdAlt: "BIMAS",  fh: "BIMAS.IS",      mult: 1.0,   exch: "BIST",       name: "BİM Birleşik Mağazalar" },
+
+        // Döviz, Gram Altın, Ons Altın & Petrol
+        USDTRY:    { cat: "Döviz, Altın & Petrol", source: "td", td: "USD/TRY", tdAlt: "USD/TRY", fh: "OANDA:USD_TRY", mult: 1.0,   exch: "FX",         name: "Dolar / Türk Lirası" },
+        EURTRY:    { cat: "Döviz, Altın & Petrol", source: "td", td: "EUR/TRY", tdAlt: "EUR/TRY", fh: "OANDA:EUR_TRY", mult: 1.0,   exch: "FX",         name: "Euro / Türk Lirası" },
+        GRAMALTIN: { cat: "Döviz, Altın & Petrol", source: "gram", td: "XAU/USD", tdAlt: "GLD",   fh: "OANDA:XAU_USD", mult: 1.0,   exch: "TR SPOT",    name: "Gram Altın (TL / gr)" },
+        XAUUSD:    { cat: "Döviz, Altın & Petrol", source: "td", td: "XAU/USD", tdAlt: "GLD",     fh: "OANDA:XAU_USD", mult: 1.0,   exch: "SPOT",       name: "Ons Altın / USD" },
+        XAGUSD:    { cat: "Döviz, Altın & Petrol", source: "td", td: "XAG/USD", tdAlt: "SLV",     fh: "OANDA:XAG_USD", mult: 1.0,   exch: "SPOT",       name: "Ons Gümüş / USD" },
+        UKOIL:     { cat: "Döviz, Altın & Petrol", source: "td", td: "BRENT",   tdAlt: "BNO",     fh: "BNO",           mult: 1.0,   exch: "ICE BRENT",  name: "Brent Petrol ($)" },
+        BRENT:     { cat: "Döviz, Altın & Petrol", source: "td", td: "BRENT",   tdAlt: "BNO",     fh: "BNO",           mult: 1.0,   exch: "ICE BRENT",  name: "Brent Petrol ($)" },
+        USOIL:     { cat: "Döviz, Altın & Petrol", source: "td", td: "WTI",     tdAlt: "USO",     fh: "USO",           mult: 1.0,   exch: "NYMEX WTI",  name: "WTI Ham Petrol ($)" },
+
+        // Kripto (7/24 Canlı)
+        BTCUSDT:   { cat: "Kripto (7/24 Canlı)", source: "binance", binance: "BTCUSDT", td: "BTC/USD", fh: "BINANCE:BTCUSDT", mult: 1.0, exch: "BINANCE", name: "Bitcoin / Tether" },
+        ETHUSDT:   { cat: "Kripto (7/24 Canlı)", source: "binance", binance: "ETHUSDT", td: "ETH/USD", fh: "BINANCE:ETHUSDT", mult: 1.0, exch: "BINANCE", name: "Ethereum / Tether" },
+        SOLUSDT:   { cat: "Kripto (7/24 Canlı)", source: "binance", binance: "SOLUSDT", td: "SOL/USD", fh: "BINANCE:SOLUSDT", mult: 1.0, exch: "BINANCE", name: "Solana / Tether" },
+
+        // ABD Hisseleri
+        NVDA:      { cat: "ABD Hisseleri", source: "td", td: "NVDA", tdAlt: "NVDA", fh: "NVDA", mult: 1.0, exch: "NASDAQ", name: "NVIDIA Corporation" },
+        AAPL:      { cat: "ABD Hisseleri", source: "td", td: "AAPL", tdAlt: "AAPL", fh: "AAPL", mult: 1.0, exch: "NASDAQ", name: "Apple Inc." },
+        MU:        { cat: "ABD Hisseleri", source: "td", td: "MU",   tdAlt: "MU",   fh: "MU",   mult: 1.0, exch: "NASDAQ", name: "Micron Technology" },
+        INTC:      { cat: "ABD Hisseleri", source: "td", td: "INTC", tdAlt: "INTC", fh: "INTC", mult: 1.0, exch: "NASDAQ", name: "Intel Corporation" },
+        TSLA:      { cat: "ABD Hisseleri", source: "td", td: "TSLA", tdAlt: "TSLA", fh: "TSLA", mult: 1.0, exch: "NASDAQ", name: "Tesla Inc." },
+        BE:        { cat: "ABD Hisseleri", source: "td", td: "BE",   tdAlt: "BE",   fh: "BE",   mult: 1.0, exch: "NYSE",   name: "Bloom Energy Corp." },
+        APP:       { cat: "ABD Hisseleri", source: "td", td: "APP",  tdAlt: "APP",  fh: "APP",  mult: 1.0, exch: "NASDAQ", name: "AppLovin Corp." }
       };
 
       const TD_TF_MAP = { "5m": "5min", "15m": "15min", "1H": "1h", "4H": "4h", "1D": "1day", "1W": "1week" };
@@ -874,7 +947,7 @@
       const TF_SECONDS = { "5m": 300, "15m": 900, "1H": 3600, "4H": 14400, "1D": 86400, "1W": 604800 };
 
       // =====================================================================
-      // 2. PINE SCRIPT v6 CONFIG + ALERT SYSTEM PERSISTENCE
+      // 2. FULL PERSISTENCE (SURVIVES PC REBOOT / BROWSER CLOSE)
       // =====================================================================
       const DEFAULT_CFG = {
         upperMaster: true,
@@ -952,6 +1025,30 @@
         logs: []
       };
 
+      const DEFAULT_SESSION = {
+        symbol: "US100",
+        timeframe: "1D",
+        upperHeightPct: 72
+      };
+
+      function loadSession() {
+        try {
+          const s = JSON.parse(localStorage.getItem("gmie_session_v1") || "null");
+          return s ? { ...DEFAULT_SESSION, ...s } : { ...DEFAULT_SESSION };
+        } catch (_) {
+          return { ...DEFAULT_SESSION };
+        }
+      }
+      function saveSession() {
+        try {
+          localStorage.setItem("gmie_session_v1", JSON.stringify({
+            symbol: state.symbol,
+            timeframe: state.timeframe,
+            upperHeightPct: state.upperHeightPct
+          }));
+        } catch (_) {}
+      }
+
       function loadCfg() {
         try {
           const s = JSON.parse(localStorage.getItem("gmie_pine6_cfg_v2") || "null");
@@ -984,19 +1081,21 @@
 
       function loadWatchlist() {
         try {
-          const s = JSON.parse(localStorage.getItem("gmie_watchlist_v3") || "null");
+          const s = JSON.parse(localStorage.getItem("gmie_watchlist_v4") || "null");
           return Array.isArray(s) && s.length ? s : [...DEFAULT_WATCHLIST];
         } catch (_) {
           return [...DEFAULT_WATCHLIST];
         }
       }
       function saveWatchlist() {
-        try { localStorage.setItem("gmie_watchlist_v3", JSON.stringify(state.watchlist)); } catch (_) {}
+        try { localStorage.setItem("gmie_watchlist_v4", JSON.stringify(state.watchlist)); } catch (_) {}
       }
 
       // =====================================================================
       // 3. STATE & AUTO MOBILE/DESKTOP DETECTION
       // =====================================================================
+      const savedSession = loadSession();
+
       const state = {
         tdKey: localStorage.getItem("gmie_td_key") || DEFAULT_TD_KEY,
         fhKey: localStorage.getItem("gmie_fh_key") || DEFAULT_FH_KEY,
@@ -1004,8 +1103,10 @@
         alerts: loadAlerts(),
         watchlist: loadWatchlist(),
         wlQuotes: {},
-        symbol: "MU",
-        timeframe: "1D",
+        usdTryRate: 35.50,
+        symbol: savedSession.symbol,
+        timeframe: savedSession.timeframe,
+        upperHeightPct: savedSession.upperHeightPct,
         bars: [],
         indicators: null,
         fundamentals: null,
@@ -1023,7 +1124,6 @@
         dragStartY: 0,
         dragStartView: 0,
         dragStartPad: 0.08,
-        // Multi-touch Pinch-to-Zoom State
         isPinching: false,
         pinchStartDistX: 0,
         pinchStartDistY: 0,
@@ -1054,6 +1154,8 @@
       const errorBanner     = document.getElementById("error-banner");
       const errorMsg        = document.getElementById("error-msg");
 
+      upperPane.style.height = `${state.upperHeightPct}%`;
+
       function detectDeviceLayout() {
         const wasMobile = state.isMobile;
         state.isMobile = window.innerWidth <= 768;
@@ -1063,7 +1165,6 @@
           mobBtn.classList.remove("hidden");
           mobSheet.classList.toggle("hidden", !state.mobileHudOpen);
           if (!wasMobile) {
-            // Adjust initial visible bars for cleaner mobile view
             state.viewCount = Math.min(68, Math.max(30, state.bars.length || 68));
             if (state.bars.length) state.viewStart = Math.max(0, state.bars.length - state.viewCount);
           }
@@ -1075,15 +1176,19 @@
       }
 
       function resolveSymbolMeta(rawSym) {
-        const clean = rawSym.trim().toUpperCase();
+        const clean = rawSym.trim().toUpperCase().replace(/[^A-Z0-9/:.-]/g, "");
         if (SYMBOL_CATALOG[clean]) return { display: clean, ...SYMBOL_CATALOG[clean] };
         if (clean.endsWith("USDT") || clean.endsWith("BUSD")) {
-          return { display: clean, source: "binance", binance: clean, td: clean.replace("USDT", "/USD"), fh: `BINANCE:${clean}`, exch: "BINANCE", name: clean };
+          return { cat: "Kripto (7/24 Canlı)", display: clean, source: "binance", binance: clean, td: clean.replace("USDT", "/USD"), fh: `BINANCE:${clean}`, mult: 1.0, exch: "BINANCE", name: clean };
         }
         if (clean.includes("/")) {
-          return { display: clean, source: "td", td: clean, tdAlt: clean, fh: `OANDA:${clean.replace("/", "_")}`, exch: "FX/SPOT", name: clean };
+          return { cat: "Döviz, Altın & Petrol", display: clean, source: "td", td: clean, tdAlt: clean, fh: `OANDA:${clean.replace("/", "_")}`, mult: 1.0, exch: "FX/SPOT", name: clean };
         }
-        return { display: clean, source: "td", td: clean, tdAlt: clean, fh: clean, exch: "US", name: clean };
+        if (clean.endsWith(".IS") || clean.endsWith(":BIST")) {
+          const base = clean.replace(".IS", "").replace(":BIST", "");
+          return { cat: "Türk Borsası (BIST)", display: base, source: "td", td: `${base}:BIST`, tdAlt: base, fh: `${base}.IS`, mult: 1.0, exch: "BIST", name: `${base} (BIST)` };
+        }
+        return { cat: "Özel / ABD Hisseleri", display: clean, source: "td", td: clean, tdAlt: clean, fh: clean, mult: 1.0, exch: "US", name: clean };
       }
 
       function setStatus(mode, text) {
@@ -1107,7 +1212,7 @@
       }
 
       // =====================================================================
-      // 4. ALERT SYSTEM ENGINE (SOUND + TOAST + BROWSER NOTIF + AUTO SIGNALS)
+      // 4. ALERT SYSTEM ENGINE
       // =====================================================================
       function playAlertChime() {
         if (!state.alerts.soundOn) return;
@@ -1196,7 +1301,6 @@
         const barTime = bars[lastIdx].time;
         const sym = state.symbol;
 
-        // 1. IZMIR v2.0 Signal on latest bar
         if (state.alerts.indIzmir && ind.izmirEvents.length) {
           const lastEv = ind.izmirEvents[ind.izmirEvents.length - 1];
           if (lastEv.idx === lastIdx && (lastEv.side === "AL" || lastEv.side === "SAT")) {
@@ -1212,7 +1316,6 @@
           }
         }
 
-        // 2. SWING EP Detector on latest bar
         if (state.alerts.indEp && ind.epSignals.length) {
           const lastEp = ind.epSignals[ind.epSignals.length - 1];
           if (lastEp.idx === lastIdx) {
@@ -1228,7 +1331,6 @@
           }
         }
 
-        // 3. Swing Kurulum HAZIR
         if (state.alerts.indSetup && ind.shVerdict === "HAZIR") {
           const key = `SH_${sym}_${barTime}`;
           if (!state.lastIndAlertKeys.has(key)) {
@@ -1241,7 +1343,6 @@
           }
         }
 
-        // 4. SR Yakın Destek / Direnç
         if (state.alerts.indSr && ind.activeSR.length) {
           const lastClose = bars[lastIdx].close;
           const atr = ind.atr14[lastIdx] || lastClose * 0.01;
@@ -1309,9 +1410,22 @@
       }
 
       // =====================================================================
-      // 5. REAL HISTORICAL + REAL-TIME LIVE TICK ENGINE
+      // 5. REAL HISTORICAL + LIVE TICK ENGINE (WITH USD/TRY & GRAM ALTIN)
       // =====================================================================
-      async function fetchTwelveDataBars(tdSymbol, tf, signal) {
+      async function ensureUsdTryRate(signal) {
+        try {
+          const r = await fetch(`https://api.twelvedata.com/price?symbol=USD/TRY&apikey=${encodeURIComponent(state.tdKey)}`, { signal });
+          if (r.ok) {
+            const d = await r.json();
+            if (d && d.price && parseFloat(d.price) > 10) {
+              state.usdTryRate = parseFloat(d.price);
+            }
+          }
+        } catch (_) {}
+        return state.usdTryRate;
+      }
+
+      async function fetchTwelveDataBars(tdSymbol, tf, signal, mult = 1.0) {
         const interval = TD_TF_MAP[tf] || "1day";
         const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(tdSymbol)}&interval=${encodeURIComponent(interval)}&outputsize=320&apikey=${encodeURIComponent(state.tdKey)}`;
         const res = await fetch(url, { signal });
@@ -1322,10 +1436,10 @@
         }
         return data.values.slice().reverse().map(v => ({
           time: v.datetime,
-          open: parseFloat(v.open),
-          high: parseFloat(v.high),
-          low: parseFloat(v.low),
-          close: parseFloat(v.close),
+          open: parseFloat(v.open) * mult,
+          high: parseFloat(v.high) * mult,
+          low: parseFloat(v.low) * mult,
+          close: parseFloat(v.close) * mult,
           volume: parseFloat(v.volume || "0")
         })).filter(b => Number.isFinite(b.open) && Number.isFinite(b.close));
       }
@@ -1356,6 +1470,8 @@
         const meta = resolveSymbolMeta(rawSym);
         state.symbol = meta.display;
         state.timeframe = tf;
+        saveSession();
+
         symInput.value = meta.display;
         document.getElementById("top-sym-label").textContent = meta.display;
         document.getElementById("hud-title").textContent = `${meta.display} · ${tf} · ${meta.exch}`;
@@ -1371,16 +1487,35 @@
         try {
           let parsedBars = [];
           let activeTdSym = meta.td;
+          let effectiveMult = meta.mult || 1.0;
 
           if (meta.source === "binance") {
             parsedBars = await fetchBinanceBars(meta.binance, tf, ctrl.signal);
+          } else if (meta.source === "gram") {
+            // Gram Altın = (Ons Altın * USD/TRY) / 31.1034768
+            const usdTry = await ensureUsdTryRate(ctrl.signal);
+            const gramFactor = usdTry / 31.1034768;
+            try {
+              parsedBars = await fetchTwelveDataBars("XAU/USD", tf, ctrl.signal, gramFactor);
+              effectiveMult = gramFactor;
+            } catch (_) {
+              // Fallback via GLD ETF * 10.85 * gramFactor
+              activeTdSym = "GLD";
+              effectiveMult = 10.85 * gramFactor;
+              parsedBars = await fetchTwelveDataBars("GLD", tf, ctrl.signal, effectiveMult);
+            }
           } else {
             try {
-              parsedBars = await fetchTwelveDataBars(meta.td, tf, ctrl.signal);
+              parsedBars = await fetchTwelveDataBars(meta.td, tf, ctrl.signal, effectiveMult);
             } catch (err1) {
               if (meta.tdAlt && meta.tdAlt !== meta.td) {
                 activeTdSym = meta.tdAlt;
-                parsedBars = await fetchTwelveDataBars(meta.tdAlt, tf, ctrl.signal);
+                // Adjust multiplier if fallback ETF used for XU100 (TUR ETF ~35 -> XU100 ~10000)
+                if (meta.display === "XU100" || meta.display === "BIST100") effectiveMult = 285.0;
+                if (meta.display === "XAUUSD") effectiveMult = 10.85;
+                if (meta.display === "UKOIL" || meta.display === "BRENT") effectiveMult = 2.45;
+                if (meta.display === "USOIL") effectiveMult = 0.92;
+                parsedBars = await fetchTwelveDataBars(meta.tdAlt, tf, ctrl.signal, effectiveMult);
               } else {
                 throw err1;
               }
@@ -1413,9 +1548,9 @@
             state.pollTimer = setInterval(() => pollBinanceTicker(meta, reqId), 2500);
           } else {
             fetchFinnhubFundamentals(meta, reqId, ctrl.signal);
-            connectFinnhubWS(meta, reqId);
-            pollLiveQuote(meta, activeTdSym, reqId);
-            state.pollTimer = setInterval(() => pollLiveQuote(meta, activeTdSym, reqId), 2500);
+            connectFinnhubWS(meta, reqId, effectiveMult);
+            pollLiveQuote(meta, activeTdSym, reqId, effectiveMult);
+            state.pollTimer = setInterval(() => pollLiveQuote(meta, activeTdSym, reqId, effectiveMult), 2500);
           }
         } catch (err) {
           if (err.name === "AbortError" || reqId !== state.reqId) return;
@@ -1428,9 +1563,9 @@
         }
       }
 
-      function applyLivePriceTick(newPrice, reqId, sourceTag = "WS") {
+      function applyLivePriceTick(rawNewPrice, reqId, sourceTag = "WS", mult = 1.0) {
         if (reqId !== state.reqId || !state.bars || state.bars.length < 2) return;
-        const price = Number(newPrice);
+        const price = Number(rawNewPrice) * mult;
         if (!Number.isFinite(price) || price <= 0) return;
 
         const lastIdx = state.bars.length - 1;
@@ -1468,20 +1603,20 @@
           const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${encodeURIComponent(meta.binance)}`);
           if (!r.ok || reqId !== state.reqId) return;
           const d = await r.json();
-          if (d && d.price) applyLivePriceTick(parseFloat(d.price), reqId, "BN");
+          if (d && d.price) applyLivePriceTick(parseFloat(d.price), reqId, "BN", 1.0);
         } catch (_) {}
       }
 
-      async function pollLiveQuote(meta, activeTdSym, reqId) {
+      async function pollLiveQuote(meta, activeTdSym, reqId, mult = 1.0) {
         if (reqId !== state.reqId) return;
-        if (state.fhKey) {
+        if (state.fhKey && meta.fh) {
           try {
             const url = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(meta.fh)}&token=${encodeURIComponent(state.fhKey)}`;
             const r = await fetch(url);
             if (r.ok && reqId === state.reqId) {
               const q = await r.json();
               if (q && typeof q.c === "number" && q.c > 0) {
-                applyLivePriceTick(q.c, reqId, "FH");
+                applyLivePriceTick(q.c, reqId, "FH", mult);
                 return;
               }
             }
@@ -1493,7 +1628,7 @@
             const r = await fetch(url);
             if (r.ok && reqId === state.reqId) {
               const d = await r.json();
-              if (d && d.price) applyLivePriceTick(parseFloat(d.price), reqId, "TD");
+              if (d && d.price) applyLivePriceTick(parseFloat(d.price), reqId, "TD", mult);
             }
           } catch (_) {}
         }
@@ -1507,14 +1642,14 @@
             if (reqId !== state.reqId) return;
             try {
               const d = JSON.parse(ev.data);
-              if (d && d.p) applyLivePriceTick(parseFloat(d.p), reqId, "WS");
+              if (d && d.p) applyLivePriceTick(parseFloat(d.p), reqId, "WS", 1.0);
             } catch (_) {}
           };
         } catch (_) {}
       }
 
-      function connectFinnhubWS(meta, reqId) {
-        if (!state.fhKey || reqId !== state.reqId) return;
+      function connectFinnhubWS(meta, reqId, mult = 1.0) {
+        if (!state.fhKey || !meta.fh || reqId !== state.reqId) return;
         try {
           const ws = new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(state.fhKey)}`);
           state.ws = ws;
@@ -1530,7 +1665,7 @@
                 for (let i = msg.data.length - 1; i >= 0; i--) {
                   const t = msg.data[i];
                   if (t.s === meta.fh && t.p > 0) {
-                    applyLivePriceTick(t.p, reqId, "WS");
+                    applyLivePriceTick(t.p, reqId, "WS", mult);
                     break;
                   }
                 }
@@ -1541,7 +1676,7 @@
       }
 
       async function fetchFinnhubFundamentals(meta, reqId, signal) {
-        if (!state.fhKey || reqId !== state.reqId) return;
+        if (!state.fhKey || !meta.fh || reqId !== state.reqId) return;
         const base = "https://finnhub.io/api/v1";
         const tok = encodeURIComponent(state.fhKey);
         const sym = encodeURIComponent(meta.fh);
@@ -1554,16 +1689,12 @@
           const profile = (pRes.status === "fulfilled" && pRes.value.ok) ? await pRes.value.json() : {};
           const metricWrap = (mRes.status === "fulfilled" && mRes.value.ok) ? await mRes.value.json() : {};
           state.fundamentals = { profile, metric: metricWrap.metric || {} };
-          if (profile.exchange) {
-            const ex = profile.exchange.includes("NASDAQ") ? "NASDAQ" : profile.exchange.includes("NEW YORK") ? "NYSE" : meta.exch;
-            document.getElementById("hud-title").textContent = `${meta.display} · ${state.timeframe} · ${ex}`;
-          }
           updateHUDTables();
         } catch (_) {}
       }
 
       // =====================================================================
-      // 6. WATCHLIST DRAWER
+      // 6. CATEGORIZED WATCHLIST DRAWER
       // =====================================================================
       function formatPriceSmart(p) {
         if (p == null || !Number.isFinite(p)) return "—";
@@ -1577,49 +1708,64 @@
         document.getElementById("wl-count").textContent = state.watchlist.length;
         listEl.innerHTML = "";
 
+        const groups = {};
         state.watchlist.forEach(sym => {
           const meta = resolveSymbolMeta(sym);
-          const q = state.wlQuotes[sym];
-          const isSelected = sym === state.symbol;
-          const row = document.createElement("div");
-          row.className = `wl-row ${isSelected ? "active" : ""}`;
+          const cat = meta.cat || "Diğer Semboller";
+          if (!groups[cat]) groups[cat] = [];
+          groups[cat].push({ sym, meta });
+        });
 
-          let priceStr = "—", chgStr = "—", pctStr = "—", colCls = "text-[#5D606B]";
-          if (q && Number.isFinite(q.price)) {
-            priceStr = formatPriceSmart(q.price);
-            const sign = q.chg >= 0 ? "+" : "";
-            chgStr = sign + (Math.abs(q.chg) >= 100 ? q.chg.toFixed(1) : q.chg.toFixed(2));
-            pctStr = `${sign}${q.chgPct.toFixed(2)}%`;
-            colCls = q.chg >= 0 ? "text-[#089981]" : "text-[#F23645]";
-          }
+        Object.entries(groups).forEach(([catTitle, items]) => {
+          const hdr = document.createElement("div");
+          hdr.className = "wl-cat-hdr";
+          hdr.textContent = catTitle;
+          listEl.appendChild(hdr);
 
-          row.innerHTML = `
-            <div class="truncate pr-1">
-              <div class="font-extrabold text-[#1E222D] mono text-[11.5px] leading-tight">${sym}</div>
-              <div class="text-[9.5px] text-[#5D606B] truncate">${meta.name}</div>
-            </div>
-            <div class="text-right mono font-bold text-[11px] text-[#1E222D]">${priceStr}</div>
-            <div class="text-right mono font-semibold text-[10.5px] ${colCls}">${chgStr}</div>
-            <div class="text-right mono font-bold text-[10.5px] ${colCls}">${pctStr}</div>
-            <button class="wl-del text-right text-[#9CA3AF] hover:text-[#F23645] font-bold text-[11px] px-1" title="Sil">✕</button>
-          `;
+          items.forEach(({ sym, meta }) => {
+            const q = state.wlQuotes[sym];
+            const isSelected = sym === state.symbol;
+            const row = document.createElement("div");
+            row.className = `wl-row ${isSelected ? "active" : ""}`;
 
-          row.addEventListener("click", (e) => {
-            if (e.target.classList.contains("wl-del")) {
-              e.stopPropagation();
-              state.watchlist = state.watchlist.filter(s => s !== sym);
-              saveWatchlist();
-              renderWatchlist();
-              return;
+            let priceStr = "—", chgStr = "—", pctStr = "—", colCls = "text-[#5D606B]";
+            if (q && Number.isFinite(q.price)) {
+              priceStr = formatPriceSmart(q.price);
+              const sign = q.chg >= 0 ? "+" : "";
+              chgStr = sign + (Math.abs(q.chg) >= 100 ? q.chg.toFixed(1) : q.chg.toFixed(2));
+              pctStr = `${sign}${q.chgPct.toFixed(2)}%`;
+              colCls = q.chg >= 0 ? "text-[#089981]" : "text-[#F23645]";
             }
-            loadMarketData(sym, state.timeframe);
-            if (state.isMobile) watchlistDrawer.classList.add("closed");
+
+            row.innerHTML = `
+              <div class="truncate pr-1">
+                <div class="font-extrabold text-[#1E222D] mono text-[11.5px] leading-tight">${sym}</div>
+                <div class="text-[9.5px] text-[#5D606B] truncate">${meta.name}</div>
+              </div>
+              <div class="text-right mono font-bold text-[11px] text-[#1E222D]">${priceStr}</div>
+              <div class="text-right mono font-semibold text-[10px] ${colCls}">${chgStr}</div>
+              <div class="text-right mono font-bold text-[10px] ${colCls}">${pctStr}</div>
+              <button class="wl-del text-right text-[#9CA3AF] hover:text-[#F23645] font-bold text-[11px] px-0.5" title="Sil">✕</button>
+            `;
+
+            row.addEventListener("click", (e) => {
+              if (e.target.classList.contains("wl-del")) {
+                e.stopPropagation();
+                state.watchlist = state.watchlist.filter(s => s !== sym);
+                saveWatchlist();
+                renderWatchlist();
+                return;
+              }
+              loadMarketData(sym, state.timeframe);
+              if (state.isMobile) watchlistDrawer.classList.add("closed");
+            });
+            listEl.appendChild(row);
           });
-          listEl.appendChild(row);
         });
       }
 
       async function refreshWatchlistQuotes() {
+        await ensureUsdTryRate();
         for (const sym of state.watchlist) {
           const meta = resolveSymbolMeta(sym);
           try {
@@ -1631,13 +1777,28 @@
                 state.wlQuotes[sym] = { price: p, chg: parseFloat(d.priceChange), chgPct: parseFloat(d.priceChangePercent) };
                 evaluatePriceAlerts(sym, p);
               }
-            } else if (state.fhKey) {
+            } else if (meta.source === "gram") {
+              const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=OANDA:XAU_USD&token=${encodeURIComponent(state.fhKey)}`);
+              if (r.ok) {
+                const q = await r.json();
+                if (q && q.c > 0) {
+                  const gramF = state.usdTryRate / 31.1034768;
+                  const p = q.c * gramF;
+                  const chg = (q.d ?? 0) * gramF;
+                  state.wlQuotes[sym] = { price: p, chg, chgPct: q.dp ?? 0 };
+                  evaluatePriceAlerts(sym, p);
+                }
+              }
+            } else if (state.fhKey && meta.fh) {
               const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(meta.fh)}&token=${encodeURIComponent(state.fhKey)}`);
               if (r.ok) {
                 const q = await r.json();
                 if (q && q.c > 0) {
-                  state.wlQuotes[sym] = { price: q.c, chg: q.d ?? (q.c - (q.pc || q.c)), chgPct: q.dp ?? (q.pc ? ((q.c - q.pc) / q.pc) * 100 : 0) };
-                  evaluatePriceAlerts(sym, q.c);
+                  const mult = meta.mult || 1.0;
+                  const p = q.c * mult;
+                  const chg = (q.d ?? (q.c - (q.pc || q.c))) * mult;
+                  state.wlQuotes[sym] = { price: p, chg, chgPct: q.dp ?? (q.pc ? ((q.c - q.pc) / q.pc) * 100 : 0) };
+                  evaluatePriceAlerts(sym, p);
                 }
               }
             }
@@ -2126,7 +2287,6 @@
         document.getElementById("upper-legend-name").style.opacity = cfg.upperMaster ? "1" : "0.45";
         document.getElementById("lower-legend-name").style.opacity = cfg.lowerMaster ? "1" : "0.45";
 
-        // Desktop-only HUD overlays (never block mobile screen unless user opens mobile drawer)
         const showDesktopHUDs = !state.isMobile && cfg.upperMaster;
         document.getElementById("hud-swing-data").style.display = (showDesktopHUDs && cfg.show_swing_table) ? "block" : "none";
         document.getElementById("hud-swing-hacim").style.display = (showDesktopHUDs && cfg.sh_on) ? "block" : "none";
@@ -2190,7 +2350,6 @@
         const perfScore = 0.4 * (last.close / p63) + 0.3 * (last.close / p126) + 0.3 * (last.close / p252);
         const rsRating = Math.max(1, Math.min(99, Math.round((perfScore - 0.7) * 110)));
 
-        // Desktop Swing Data
         document.getElementById("sd-rs-badge").textContent = `RS ${rsRating}`;
         document.getElementById("sd-mcap").textContent = formatCompact(mcapRaw, true);
         document.getElementById("sd-float").textContent = formatCompact(floatRaw, false);
@@ -2203,7 +2362,6 @@
         document.getElementById("sd-rvol").textContent = `${relVol.toFixed(0)}%`;
         document.getElementById("sd-buzz").textContent = `${volBuzz >= 0 ? "+" : ""}${volBuzz.toFixed(0)}% / ${udRatio.toFixed(1)}`;
 
-        // Swing Hacim
         const cTrend = last.close > (ind.cMa1[i] || 0) && (ind.cMa1[i] || 0) > (ind.cMa2[i] || 0) && (ind.cMa2[i] || 0) > (ind.cMa3[i] || 0);
         const sma50 = ind.ema50[i] || last.close;
         const atrx = atrp !== 0 ? ((last.close / sma50 - 1) * 100) / atrp : 0;
@@ -2260,7 +2418,6 @@
           : "Normal satis / karisik";
         document.getElementById("sh-yorum-txt").textContent = yorum;
 
-        // GMIE-OPS v3
         const e20 = ind.ema20[i] || last.close, e50 = ind.ema50[i] || last.close, e200 = ind.ema200[i] || last.close;
         const trendSc = (last.close > e20 ? 1 : 0) + (last.close > e50 ? 1 : 0) + (last.close > e200 ? 1 : 0) + (e20 > e50 ? 1 : 0) + (e50 > e200 ? 1 : 0);
         const rsiVal = ind.rsi14[i] || 50;
@@ -2277,7 +2434,6 @@
         document.getElementById("ops-fibo").textContent = `${ind.fibLevels[2].price.toFixed(1)} / ${ind.fibLevels[3].price.toFixed(1)}`;
         document.getElementById("ops-makro").textContent = trendSc >= 4 ? "8/10 RISK ON" : trendSc >= 2 ? "6/10 TEMIZ" : "3/10 RISK OFF";
 
-        // Update Mobile Compact Sheet
         const mobVerdict = document.getElementById("mob-sh-verdict");
         mobVerdict.textContent = `${verdict} (${tone})`;
         mobVerdict.style.color = vColor;
@@ -2291,7 +2447,7 @@
       }
 
       // =====================================================================
-      // 8. HIGH-DPI CANVAS RENDERING + ACTIVE ALERT LINES ON CHART
+      // 8. HIGH-DPI CANVAS RENDERING
       // =====================================================================
       function getCandleCountdownText() {
         const secTotal = TF_SECONDS[state.timeframe] || 86400;
@@ -2371,7 +2527,6 @@
         const barStep  = plotW / state.viewCount;
         const idxToX   = idx => (idx - state.viewStart + 0.5) * barStep;
 
-        // Price Grid
         uCtx.font = "600 10px 'JetBrains Mono', monospace";
         uCtx.textAlign = "left";
         for (let g = 0; g <= 7; g++) {
@@ -2384,7 +2539,6 @@
         }
 
         if (cfg.upperMaster) {
-          // 1. Yatay Zon Avcısı
           if (cfg.hz_on) {
             uCtx.font = "700 9px 'JetBrains Mono', monospace";
             for (const z of ind.hzBoxes) {
@@ -2401,7 +2555,6 @@
             }
           }
 
-          // 2. Fibo Lines
           if (cfg.show_fibo_lines) {
             const xF0 = Math.max(0, idxToX(ind.fibStart));
             uCtx.font = "600 9px 'JetBrains Mono', monospace";
@@ -2417,7 +2570,6 @@
             }
           }
 
-          // 3. MA Cloud
           const drawCloudFill = (sA, sB, bullCol, bearCol) => {
             for (let i = Math.max(1, startIdx); i <= endIdx; i++) {
               if (sA[i] == null || sB[i] == null || sA[i - 1] == null || sB[i - 1] == null) continue;
@@ -2441,14 +2593,12 @@
           if (cfg.show_ma3) drawLineSeries(uCtx, ind.cMa3, startIdx, endIdx, idxToX, priceToY, "#00BCD4", 1.5);
           if (cfg.show_ma4) drawLineSeries(uCtx, ind.cMa4, startIdx, endIdx, idxToX, priceToY, "#F23645", 1.5);
 
-          // 4. User 8-Slot MA System
           cfg.maSlots.forEach((slot, idx) => {
             if (slot.on && ind.maSeriesList[idx]) {
               drawLineSeries(uCtx, ind.maSeriesList[idx], startIdx, endIdx, idxToX, priceToY, slot.c, cfg.ma_lw);
             }
           });
 
-          // 5. IZMIR BB & Nadaraya-Watson Envelope
           if (cfg.izm_enable && cfg.izm_show_bb) {
             drawLineSeries(uCtx, ind.izmUpper, startIdx, endIdx, idxToX, priceToY, "rgba(33,150,243,0.45)", 1);
             drawLineSeries(uCtx, ind.izmLower, startIdx, endIdx, idxToX, priceToY, "rgba(33,150,243,0.45)", 1);
@@ -2458,7 +2608,6 @@
             drawLineSeries(uCtx, ind.nwLower, startIdx, endIdx, idxToX, priceToY, "#F23645", 1.35);
           }
 
-          // 6. OPS SR Engine v4 Lines & Labels
           if (cfg.show_sr_lines) {
             const lw = cfg.sade_mod ? 1 : 1.7;
             uCtx.font = "700 9px 'JetBrains Mono', monospace";
@@ -2488,7 +2637,6 @@
           }
         }
 
-        // Draw Active Price Alert Lines for Current Symbol
         for (const al of state.alerts.priceAlerts) {
           if (!al.active || al.sym !== state.symbol || al.target < minP || al.target > maxP) continue;
           const ay = Math.round(priceToY(al.target)) + 0.5;
@@ -2504,7 +2652,6 @@
           uCtx.fillText(`🔔 ${al.cond === "above" ? "≥" : "≤"} ${al.target.toFixed(2)}`, 9, ay - 4);
         }
 
-        // Candlesticks
         const candleW = Math.max(1.5, Math.min(16, barStep * 0.68));
         for (let i = startIdx; i <= endIdx; i++) {
           const b = bars[i];
@@ -2521,7 +2668,6 @@
           uCtx.fillRect(x - candleW / 2, Math.min(yO, yC), candleW, Math.max(1.5, Math.abs(yC - yO)));
         }
 
-        // Overlays: IZMIR v2, Bounce/Reject, EP Diamonds
         if (cfg.upperMaster) {
           uCtx.textAlign = "center";
           if (cfg.izm_enable) {
@@ -2572,7 +2718,6 @@
           uCtx.textAlign = "left";
         }
 
-        // Live Last Price Line & Right-Axis Badge
         const lastBar = bars[bars.length - 1];
         const lastY = priceToY(lastBar.close);
         if (lastY >= 0 && lastY <= h) {
@@ -2593,7 +2738,6 @@
           uCtx.fillText(getCandleCountdownText(), plotW + 5, lastY + 9);
         }
 
-        // Crosshair & OHLC Readout
         let hoverIdx = bars.length - 1;
         if (state.mouseX >= 0 && state.mouseX <= plotW) {
           hoverIdx = Math.max(0, Math.min(bars.length - 1, Math.floor(state.viewStart + state.mouseX / barStep)));
@@ -2807,7 +2951,6 @@
       // 9. TRUE 2-FINGER PINCH-TO-ZOOM + 1-FINGER PAN + RIGHT-AXIS Y-SCALE
       // =====================================================================
       function attachCanvasInteractions(canvas, paneName) {
-        // Multi-touch events for iOS Safari / Android (independent X & Y pinch-to-zoom)
         canvas.addEventListener("touchstart", (e) => {
           if (!state.bars.length) return;
           e.preventDefault();
@@ -2855,7 +2998,6 @@
             const curDistX = Math.max(12, Math.abs(t2.clientX - t1.clientX));
             const curDistY = Math.max(12, Math.abs(t2.clientY - t1.clientY));
 
-            // Horizontal spread zooms candle count
             const scaleX = state.pinchStartDistX / curDistX;
             const nextCount = Math.max(18, Math.min(state.bars.length + 15, state.pinchStartCount * scaleX));
             state.viewCount = nextCount;
@@ -2864,7 +3006,6 @@
             const curRatio = Math.max(0, Math.min(1, midX / plotW));
             state.viewStart = Math.max(-10, Math.min(state.bars.length - 10, state.pinchAnchorBar - nextCount * curRatio));
 
-            // Vertical spread scales Y-axis padding
             if (paneName === "upper") {
               const deltaY = curDistY - state.pinchStartDistY;
               state.yPadFactor = Math.max(0.01, Math.min(0.65, state.pinchStartPad - deltaY * 0.0012));
@@ -2900,7 +3041,6 @@
           }
         });
 
-        // Desktop Mouse Events
         canvas.addEventListener("mousedown", (e) => {
           if (!state.bars.length) return;
           const rect = canvas.getBoundingClientRect();
@@ -2957,21 +3097,29 @@
       attachCanvasInteractions(upperCanvas, "upper");
       attachCanvasInteractions(lowerCanvas, "lower");
 
-      // Splitter (Mouse + Touch)
+      // Splitter (Persists Height)
       let splitting = false;
       splitter.addEventListener("pointerdown", (e) => { splitting = true; splitter.classList.add("active"); splitter.setPointerCapture(e.pointerId); });
       splitter.addEventListener("pointermove", (e) => {
         if (!splitting) return;
         const wsRect = document.getElementById("workspace").getBoundingClientRect();
-        upperPane.style.height = `${Math.max(35, Math.min(82, ((e.clientY - wsRect.top) / wsRect.height) * 100))}%`;
+        const pct = Math.max(35, Math.min(82, ((e.clientY - wsRect.top) / wsRect.height) * 100));
+        state.upperHeightPct = Math.round(pct);
+        upperPane.style.height = `${state.upperHeightPct}%`;
         renderAll();
       });
-      const stopSplit = (e) => { if (!splitting) return; splitting = false; splitter.classList.remove("active"); try { splitter.releasePointerCapture(e.pointerId); } catch (_) {} };
+      const stopSplit = (e) => {
+        if (!splitting) return;
+        splitting = false;
+        splitter.classList.remove("active");
+        saveSession();
+        try { splitter.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
       splitter.addEventListener("pointerup", stopSplit);
       splitter.addEventListener("pointercancel", stopSplit);
 
       // =====================================================================
-      // 10. SETTINGS MODAL, ALERT MODAL & UI BINDINGS
+      // 10. SETTINGS MODAL, EXPORT/IMPORT, ALERT MODAL & UI BINDINGS
       // =====================================================================
       const indBackdrop = document.getElementById("ind-modal-backdrop");
       const MA_TYPES = ["EMA", "SMA", "WMA", "RMA", "HMA", "VWMA", "KAMA"];
@@ -3156,6 +3304,39 @@
         renderAll();
       }
 
+      // Export / Import Backup JSON
+      document.getElementById("btn-export-cfg").addEventListener("click", () => {
+        const payload = {
+          cfg: state.cfg,
+          watchlist: state.watchlist,
+          alerts: state.alerts,
+          session: { symbol: state.symbol, timeframe: state.timeframe, upperHeightPct: state.upperHeightPct }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "gmie_terminal_ayarlar.json";
+        a.click();
+      });
+
+      document.getElementById("inp-import-cfg").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed.cfg) { state.cfg = { ...DEFAULT_CFG, ...parsed.cfg }; saveCfg(); }
+            if (Array.isArray(parsed.watchlist)) { state.watchlist = parsed.watchlist; saveWatchlist(); renderWatchlist(); }
+            if (parsed.alerts) { state.alerts = { ...DEFAULT_ALERTS, ...parsed.alerts }; saveAlerts(); updateAlertBadge(); }
+            populateAllSettingsModal();
+            computeAllIndicators();
+            renderAll();
+          } catch (_) {}
+        };
+        reader.readAsText(file);
+      });
+
       function activateTab(tabId) {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== tabId));
@@ -3191,7 +3372,6 @@
         saveCfg(); updateLegendPills(); renderAll();
       });
 
-      // Mobile HUD Drawer Toggle
       document.getElementById("btn-mobile-hud-toggle").addEventListener("click", () => {
         state.mobileHudOpen = !state.mobileHudOpen;
         document.getElementById("mobile-hud-sheet").classList.toggle("hidden", !state.mobileHudOpen);
@@ -3201,7 +3381,6 @@
         document.getElementById("mobile-hud-sheet").classList.add("hidden");
       });
 
-      // Alert Modal Controls
       const alertBackdrop = document.getElementById("alert-modal-backdrop");
       function openAlertsModal() {
         document.getElementById("al-sym").value = state.symbol;
@@ -3258,7 +3437,6 @@
         renderAlertsModalLists();
       });
 
-      // Watchlist & Top Bar Controls
       function toggleWatchlist() { watchlistDrawer.classList.toggle("closed"); renderAll(); }
       document.getElementById("btn-watchlist-toggle").addEventListener("click", toggleWatchlist);
       document.getElementById("btn-ticker-badge").addEventListener("click", toggleWatchlist);
@@ -3267,7 +3445,8 @@
 
       const wlAddInput = document.getElementById("wl-add-input");
       function addWlSym() {
-        const sym = wlAddInput.value.trim().toUpperCase();
+        const meta = resolveSymbolMeta(wlAddInput.value);
+        const sym = meta.display;
         if (!sym) return;
         if (!state.watchlist.includes(sym)) {
           state.watchlist.unshift(sym);
@@ -3298,7 +3477,6 @@
       document.getElementById("btn-refresh").addEventListener("click", () => loadMarketData(state.symbol, state.timeframe));
       document.getElementById("error-retry").addEventListener("click", () => loadMarketData(state.symbol, state.timeframe));
 
-      // API Modal
       const apiBackdrop = document.getElementById("api-modal-backdrop");
       const inpTd = document.getElementById("inp-td-key");
       const inpFh = document.getElementById("inp-fh-key");
@@ -3324,15 +3502,22 @@
         renderAll();
       });
 
+      window.addEventListener("beforeunload", () => {
+        saveCfg();
+        saveWatchlist();
+        saveAlerts();
+        saveSession();
+      });
+
       state.countdownTimer = setInterval(() => {
         if (state.bars.length) renderUpperChart();
       }, 1000);
 
-      // Boot
+      // Boot with last saved symbol & timeframe
       detectDeviceLayout();
       updateAlertBadge();
       renderWatchlist();
-      loadMarketData("MU", "1D");
+      loadMarketData(state.symbol, state.timeframe);
       setTimeout(refreshWatchlistQuotes, 1200);
     })();
   </script>
